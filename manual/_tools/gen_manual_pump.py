@@ -16,6 +16,7 @@ A, Bx = EX['A'], EX['B']
 
 VER = 'Ver-6.1'
 REL = 'v6.1.6'
+TOOL = 'v6.1.14'   # 대상 프로그램 판(2026-12-14) — 위 값은 본문 · 변경 내역의 화면 대응 판
 DATE = '2026-11-24'
 LAWDATE = '2026-10-14'   # LawMCP 원문 대조일(v5.0.1)
 PDF = '설비펌프_사용자매뉴얼_Ver-6.1.pdf'
@@ -50,7 +51,7 @@ def res_table(keys=ORD):
     for k in keys:
         r = A[k]
         rows.append([NM[k], n(r['Q']), n(r['H']), f"{r['kW']:.3f}", f"<b>{r['sel']}</b>", f"Ø {r['pipe']}" + (f" / {r['pipeMain']}" if r['pipeMain'] else ''), r['qty']])
-    return T(rows, ['펌프', 'Q (LPM)', 'H (m)', '계산 kW', '선정 HP', '구경 mm', '수량'], (1, 2, 3))
+    return KM(T(rows, ['펌프', 'Q (LPM)', 'H (m)', '계산 kW', '선정 HP', '구경 mm', '수량'], (1, 2, 3)))
 
 FLOW_SVG = r"""<svg viewBox="0 0 900 210" role="img" aria-label="펌프 산정 흐름: 부하나 급수량에서 유량을 구하고, 실양정과 배관손실과 기기저항으로 전양정을, 유량과 양정과 효율로 축동력을, 여유율을 더해 표준 전동기를 고른다">
 <defs><marker id="ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#2D3A8C"/></marker></defs>
@@ -73,6 +74,7 @@ EXTRA_CSS = """<style>
 #fig-s28_a4hoist{max-width:720px}
 #fig-s18_formula{max-width:600px}
 .k1 td:first-child,.k1 th:first-child{white-space:nowrap}
+@media print,screen and (min-width:768px){.k1m td:first-child,.k1m th:first-child{white-space:nowrap}.k2 td:first-child{min-width:170px}}
 @media (max-width:1240px){.eq{white-space:pre-wrap;word-break:keep-all}}
 .eq .c{display:block;margin-top:2px}
 .pair>div{min-width:0}
@@ -89,6 +91,7 @@ EXTRA_CSS = """<style>
 }
 </style>"""
 K = lambda t: '<div class="k1">' + t + '</div>'
+KM = lambda t: '<div class="k1m">' + t + '</div>'   # 첫 칸 한 줄(화면 768px 이상 · 인쇄)
 BR = lambda t: '<div class="brk">' + t + '</div>'
 
 TOC = [
@@ -105,7 +108,7 @@ S = []
 S.append(f"""{EXTRA_CSS}<section class="ch" id="ch0"><h2><span class="n">00</span>이 매뉴얼에 대하여</h2>
 <p class="lead">{APP}은 건물에 들어가는 펌프 8종 — 냉난방 순환 2종 · 오·배수 2종 · 급탕 순환 2종 · 급수 2종 — 의 <b>유량 · 전양정 · 축동력 · 전동기 마력</b>을 산정하고 A4 산출서를 만듭니다. 근거는 {GOSI} 별표 1 · 5 · 6 · 7 · 8과 {ENE} 제8조 · 제9조이며, 기준에 수치가 없는 계수(여유율 · 단위손실 · 배관부속 50 % · 구경 선정표 · 효율 기본값 · PIT 200 % 등)는 <b>MANMIN 참고값</b>으로 표시합니다. 급탕 환탕의 단위 열손실 30 W/m · Δt 5℃는 KDS 31 30 20 : 2026 4.1.2(2) 값입니다.</p>
 {K(T([
- ['대상 프로그램', f'{APP} <b>MANMIN {VER}</b>({REL}) — 탭 막대 「📘 매뉴얼」 버튼으로 이 문서가 열립니다'],
+ ['대상 프로그램', f'{APP} <b>MANMIN {VER}</b>({TOOL}) — 탭 막대 「📘 매뉴얼」 버튼으로 이 문서가 열립니다'],
  ['접속 주소', f'<a href="{APP_URL}" target="_blank" rel="noopener">manminkim-eng.github.io/Booster-Pump</a>'],
  ['매뉴얼 판', f'<b>{VER}</b> (화면 표기와 같은 판 번호 — 초판 Ver-5.0 2026-10-14) · {DATE} · 계산서(A4) 그림 2026-12-14 갱신(v6.1.13) · 작성 김만민 건축사(㈜대성건축사사무소)'],
  ['내려받기', f'<a href="{PDF}" download>PDF(A4)</a> · <a href="../index.html">{APP} 열기</a>'],
