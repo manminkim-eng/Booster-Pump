@@ -10,7 +10,7 @@ const VW=1440,VH=900,DSF=1.25,PORT=8898;
    양수 6,000 ℓ/h · hₐ 45 m · 60 m · 0.03 · hₒ 5.6 m / 부스터 400 LPM ÷ 2대 · hₐ 40 m · 80 m · hₒ 10.2 m (안전율 10 % · η 0.55 · 10 %)
    예제 B = 부스터 hₐ 25 m (토출압 550 kPa 미만) */
 const FREEZE=`(()=>{const T=new Date(2026,9,14,10,0,0).getTime();const D=Date;class F extends D{constructor(...a){if(a.length)super(...a);else super(T);}static now(){return T;}}window.Date=F;window.alert=()=>{};window.confirm=()=>true;try{localStorage.clear();['pwa-dismissed','pwa-banner-dismissed','pwa-welcome','pump-pwa-dismissed'].forEach(k=>localStorage.setItem(k,'1'))}catch(e){}})()`;
-const HIDE='#pwaBanner,.pwa-banner,#iosModal,.ios-modal,#toastEl,.toast,#netToast,.net-toast,.pwa-update-bar{display:none!important}';
+const HIDE='.mm-hdr{position:static!important}#pwaBanner,.pwa-banner,#iosModal,.ios-modal,#toastEl,.toast,#netToast,.net-toast,.pwa-update-bar{display:none!important}';
 const HELP=`window.__vis=e=>e&&e.getClientRects().length>0;
 window.__card=t=>{const h=[...document.querySelectorAll('.card-tit')].find(e=>__vis(e)&&e.textContent.trim().startsWith(t));return h?h.closest('.card'):null;};
 window.__find=sel=>{if(sel.startsWith('card:'))return __card(sel.slice(5));
@@ -57,10 +57,10 @@ const SHOTS=[
  {id:'s17_ref',pre:"__tab(1);switchRef('rWS',document.querySelectorAll('.rt-btn')[4]);scrollTo(0,0)",wait:700,clip:'#rWS',union:'.ref-tabs',m:[['.ref-tabs','기준표 5종'],['nth:#rWS .card|0','방식별 유량 기준'],['nth:#rWS .card|1','최저필요수압 표']]},
  {id:'s18_formula',pre:"__tab(0);openBsTab('bs-formula')",wait:900,fixed:true,post:"closeBS()",clip:'#bottomSheet',m:[]},
  {id:'s19_a4',pre:"__A();__tab(2);scrollTo(0,0)",wait:1500,clip:'viewport',m:[['#a4SummaryGrid','8종 요약 카드'],['.mm-btn-print','인쇄 / PDF'],['.mm-btn-jpg','JPG 저장'],['#a4Page','A4 산출서']]},
- {id:'s20_a4page',clip:'#a4Page',crop:2400,m:[['.a4-meta-table','공사명 · 법령 근거'],['nth:.a4-pump-sec|0','펌프별 결과표'],['nth:#a4Page .a4-calc-box|0','계산 과정']]},
+ {id:'s20_a4page',clip:'#a4Page',crop:2400,m:[['#a4Page .mm-projline','공사명 · 작성일 · 작성자'],['nth:.a4-pump-sec|0','펌프별 결과표'],['nth:#a4Page .a4-calc-box|0','계산 과정']]},
  /* v6.1.5 — 무효 입력(효율 40 → 「입력 확인 필요」 · 대기 배지 · 칸 경고) / 빈 여유율 → A4 「⚠ 입력 확인」 줄 */
  {id:'s24_invalid',pre:"__tab(0);__show('heat');__S({h_eta:40});calcHeat();document.getElementById('h_eta').dispatchEvent(new Event('input',{bubbles:true}));scrollTo(0,0)",wait:1500,clip:'card:난방 순환펌프 입력',union:'card:산정 결과',post:"__A()",m:[['#h_eta','효율 칸 경고'],['#heatResult','입력 확인 필요'],['#h_badge','대기 배지']]},
- {id:'s25_a4warn',pre:"__A();__S({h_emg:''});__quiet(()=>{goPump('pumpHeat',0);calcHeat();});__tab(2);scrollTo(0,0)",wait:1800,clip:'#a4Page .a4-law',union:'#a4Page .mm-warn-note',post:"__tab(0);__A()",m:[['.mm-warn-note','⚠ 입력 확인 줄']]},
+ {id:'s25_a4warn',pre:"__A();__S({h_emg:''});__quiet(()=>{goPump('pumpHeat',0);calcHeat();});__tab(2);scrollTo(0,0)",wait:1800,clip:'#a4Page .a4-law',union:'#a4Page .mm-warn-note',post:"__tab(0);__A()",m:[['.mm-warn-note','입력 확인 줄']]},
  /* v6.1.6 — J1 PIT 30분 「안내(참고)」 파란 상자 · 공동구 별표 6 2.2.5 / J5 고가수조 hₒ 「수조 유입 여유압」(화면 · A4) */
  {id:'s26_pit30',pre:"__tab(0);__show('pit');__S({d_sump_vol:10000});calcDrain();scrollTo(0,0)",wait:800,clip:'nth:#d_pit_block .nb.org|0',union:'#d_30min_warn',post:"__show('pit')",m:[['nth:#d_pit_block .nb.org|0','PIT 배수 유량 — 공동구 별표 6 2.2.5'],['#d_30min_warn','30분 배출 안내 (참고)']]},
  {id:'s27_hoist',pre:"__tab(0);__show('ws_hoist')",wait:800,clip:'card:고가수조용 양수펌프 입력',union:'card:산정 결과',m:[['#ws_h_sec','② 양정 머리'],['#ws_ho','수조 유입 여유압 hₒ'],['nth:.cbox|0','계산 과정 — hₒ 줄']]},
